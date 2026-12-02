@@ -41,26 +41,44 @@ int main() {
             buble_copy += static_cast<double>(s_buble.copy_count);
         }
 
-        std::cout << "CombSort," << n << ",Random," << comb_comp / 100.0 << "," << comb_copy / 100.0 << "\n";
-        std::cout << "HeapSort," << n << ",Random," << heap_comp / 100.0 << "," << heap_copy / 100.0 << "\n";
-        std::cout << "BubleSort," << n << ",Random," << buble_comp / 100.0 << "," << buble_copy / 100.0 << "\n";
-    }
+        std::cout << "CombSort, " << n << ",Random, " << comb_comp / 100.0 << ", " << comb_copy / 100.0 << "\n";
+        std::cout << "HeapSort, " << n << ",Random, " << heap_comp / 100.0 << ", " << heap_copy / 100.0 << "\n";
+        std::cout << "BubleSort, " << n << ",Random, " << buble_comp / 100.0 << ", " << buble_copy / 100.0 << "\n";
+    
 
 
-    std::vector<int> sorted_vec(n);
-    LinkedList<int> sorted_list;
-    for (std::size_t i = 0; i < n; ++i) {
-        sorted_vec[i] = static_cast<int>(i);
-        sorted_list.push_tail(static_cast<int>(i));
-    }
+        std::vector<int> sorted_vec(n);
+        LinkedList<int> sorted_list;
+        for (std::size_t i = 0; i < n; ++i) {
+            sorted_vec[i] = static_cast<int>(i);
+            sorted_list.push_tail(static_cast<int>(i));
+        }
 
         stats s_comb_sorted = comb_sort(sorted_vec);
         std::vector<int> sorted_vec_for_heap = sorted_vec; 
         stats s_heap_sorted = heap_sort(sorted_vec_for_heap);
         stats s_buble_sorted = buble_sort(sorted_list);
 
-        std::cout << "CombSort," << n << ",Sorted," << s_comb_sorted.comparison_count << "," << s_comb_sorted.copy_count << "\n";
-        std::cout << "HeapSort," << n << ",Sorted," << s_heap_sorted.comparison_count << "," << s_heap_sorted.copy_count << "\n";
-        std::cout << "BubbleSort," << n << ",Sorted," << s_buble_sorted.comparison_count << "," << s_buble_sorted.copy_count << "\n";
+        std::cout << "CombSort, " << n << ", Sorted," << s_comb_sorted.comparison_count << ", " << s_comb_sorted.copy_count << "\n";
+        std::cout << "HeapSort, " << n << ", Sorted," << s_heap_sorted.comparison_count << ", " << s_heap_sorted.copy_count << "\n";
+        std::cout << "BubbleSort, " << n << ", Sorted," << s_buble_sorted.comparison_count << ", " << s_buble_sorted.copy_count << "\n";
+        
+        std::vector<int> rev_vec(n);
+        LinkedList<int> rev_list;
+        for (std::size_t i = n; i > 0; --i) {
+            rev_vec[i] = static_cast<int>(i);
+            rev_list.push_tail(static_cast<int>(i));
+        }
+
+        stats s_comb_rev = comb_sort(rev_vec);
+        std::vector<int> rev_vec_for_heap = rev_vec; 
+        stats s_heap_rev = heap_sort(rev_vec_for_heap);
+        stats s_buble_rev = buble_sort(rev_list);
+
+        std::cout << "CombSort, " << n << ", Reversed," << s_comb_rev.comparison_count << ", " << s_comb_rev.copy_count << "\n";
+        std::cout << "HeapSort, " << n << ", Reversed," << s_heap_rev.comparison_count << ", " << s_heap_rev.copy_count << "\n";
+        std::cout << "BubbleSort, " << n << ", Reversed," << s_buble_rev.comparison_count << ", " << s_buble_rev.copy_count << "\n";
+    }
+
     return 0;
 }
