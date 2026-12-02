@@ -28,6 +28,7 @@ stats buble_sorts(LinkedList<T>& list) {
     return s;
 }
 
+
 template <typename T>
 stats comb_sort(std::vector<T> arr) {
     stats s;
@@ -54,3 +55,40 @@ stats comb_sort(std::vector<T> arr) {
     }
     return s;
 }
+
+
+template <typename T>
+stats heap_sort(std::vector<T> arr) {
+    ...
+}
+
+template <typename T>
+stats sift_down(std::vector<T> arr, std::size_t root,  std::size_t end, stats& s) {
+    while (2*root + 1 <= end) {
+        std::size_t child = 2*root + 1;
+        std::size_t swap_idx = root;
+
+        s.comparison_count++;
+        if (arr[swap_idx] < arr[child]) {
+            swap_idx = child;
+        }
+
+        if (child +  1 <= end) {
+            s.comparison_count++;
+            if (arr[swap_idx] < arr[child + 1]) {
+                swap_idx = child + 1;
+            }
+        }
+
+        if (swap_idx == root) {
+            return;
+        } else {
+            T temp = arr[root];
+            arr[root] = arr[swap_idx];
+            arr[swap_idx] = temp;
+            s.copy_count += 3;
+            root = swap_idx;
+        }
+
+    }
+} 
