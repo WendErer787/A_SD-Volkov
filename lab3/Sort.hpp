@@ -59,7 +59,23 @@ stats comb_sort(std::vector<T> arr) {
 
 template <typename T>
 stats heap_sort(std::vector<T> arr) {
-    ...
+    stats s;
+    std::size_t n = arr.size();
+    if (n < 2) return s;
+
+    for (long long i = static_cast<long long>(n) / 2 - 1; i >= 0; --i;) {
+        sift_down(arr, static_cast<std::size_t>(i), n - 1, s);
+    }
+
+    for (long long i = static_cast<long long>(n) / 2 - 1; i >= 0; --i;) {
+        T temp = arr[0];
+        arr[0] = arr[static_cast<std::size_t>(i)]
+        arr[static_cast<std::size_t>(i)] = temp;
+        s.copy_count += 3;
+
+        sift_down(arr, 0, static_cast<std::size_t>(i) - 1, s);
+    }
+    return s;
 }
 
 template <typename T>
