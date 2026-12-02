@@ -7,7 +7,7 @@ struct stats {
 };
 
 template <typename T>
-stats buble_sorts(LinkedList<T>& list) {
+stats buble_sort(LinkedList<T>& list) {
     stats s;
     if (list.size() < 2) return s;
 
