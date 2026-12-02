@@ -27,3 +27,30 @@ stats buble_sorts(LinkedList<T>& list) {
     }
     return s;
 }
+
+template <typename T>
+stats comb_sort(std::vector<T> arr) {
+    stats s;
+    std::size_t n = arr.size();
+    std::size_t gap = n;
+    bool swapped = true;
+    if (arr.size() < 2) return s;
+
+    while (gap > 1 || swapped) {
+        gap  =  static_cast<std::size_t>(static_cast<double>(gap) / 1,3);
+        if (gap == 0) gap = 1;
+
+        swapped = false;
+        for (std::size_t i = 0; i + gap < n; ++i) {
+            s.comparison_count++;
+            if (arr[i] > arr[i + gap]) {
+                T temp = arr[i];
+                arr[i] = arr[i + 1]
+                arr[i + 1] = temp;
+                s.copy_count += 3;
+                swapped = true;
+            }
+        }
+    }
+    return s;
+}
