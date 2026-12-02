@@ -2,6 +2,7 @@
 #include <List.hpp>
 #include <vector>
 #include <iostream>
+#include <random>
 
 int main() {
 
@@ -66,7 +67,7 @@ int main() {
         std::vector<int> rev_vec(n);
         LinkedList<int> rev_list;
         for (std::size_t i = n; i > 0; --i) {
-            rev_vec[i] = static_cast<int>(i);
+            rev_vec[i - 1] = static_cast<int>(i);
             rev_list.push_tail(static_cast<int>(i));
         }
 
