@@ -1,8 +1,9 @@
-#include <Sort.hpp>
-#include <List.hpp>
+#include "Sort.hpp"
+#include "List.hpp"
 #include <vector>
 #include <iostream>
 #include <random>
+#include <cstddef>
 
 int main() {
 
@@ -48,6 +49,7 @@ int main() {
     
 
 
+
         std::vector<int> sorted_vec(n);
         LinkedList<int> sorted_list;
         for (std::size_t i = 0; i < n; ++i) {
@@ -55,15 +57,19 @@ int main() {
             sorted_list.push_tail(static_cast<int>(i));
         }
 
-        stats s_comb_sorted = comb_sort(sorted_vec);
-        std::vector<int> sorted_vec_for_heap = sorted_vec; 
-        stats s_heap_sorted = heap_sort(sorted_vec_for_heap);
+        std::vector<int> sorted_vec_comb = sorted_vec;
+        std::vector<int> sorted_vec_heap = sorted_vec;
+
+        stats s_comb_sorted = comb_sort(sorted_vec_comb);
+        stats s_heap_sorted = heap_sort(sorted_vec_heap);
         stats s_buble_sorted = buble_sort(sorted_list);
 
         std::cout << "CombSort, " << n << ", Sorted," << s_comb_sorted.comparison_count << ", " << s_comb_sorted.copy_count << "\n";
         std::cout << "HeapSort, " << n << ", Sorted," << s_heap_sorted.comparison_count << ", " << s_heap_sorted.copy_count << "\n";
         std::cout << "BubbleSort, " << n << ", Sorted," << s_buble_sorted.comparison_count << ", " << s_buble_sorted.copy_count << "\n";
         
+
+
         std::vector<int> rev_vec(n);
         LinkedList<int> rev_list;
         for (std::size_t i = n; i > 0; --i) {
@@ -71,9 +77,11 @@ int main() {
             rev_list.push_tail(static_cast<int>(i));
         }
 
-        stats s_comb_rev = comb_sort(rev_vec);
-        std::vector<int> rev_vec_for_heap = rev_vec; 
-        stats s_heap_rev = heap_sort(rev_vec_for_heap);
+        std::vector<int> rev_vec_comb = rev_vec;
+        std::vector<int> rev_vec_heap = rev_vec;
+
+        stats s_comb_rev = comb_sort(rev_vec_comb);
+        stats s_heap_rev = heap_sort(rev_vec_heap);
         stats s_buble_rev = buble_sort(rev_list);
 
         std::cout << "CombSort, " << n << ", Reversed," << s_comb_rev.comparison_count << ", " << s_comb_rev.copy_count << "\n";

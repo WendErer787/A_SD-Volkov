@@ -1,11 +1,12 @@
 #pragma once
 
+#include <cstddef>
 #include <vector>
-#include <List.hpp>
+#include "List.hpp"
 
 struct stats { 
-    size_t comparison_count = 0; 
-    size_t copy_count = 0; 
+    std::size_t comparison_count = 0; 
+    std::size_t copy_count = 0; 
 };
 
 template <typename T>
@@ -49,7 +50,7 @@ stats comb_sort(std::vector<T>& arr) {
             if (arr[i] > arr[i + gap]) {
                 T temp = arr[i];
                 arr[i] = arr[i + gap];
-                arr[i + 1] = temp;
+                arr[i + gap] = temp;
                 s.copy_count += 3;
                 swapped = true;
             }
