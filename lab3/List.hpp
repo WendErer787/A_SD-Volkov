@@ -2,6 +2,11 @@
 
 #include <cstddef>
 
+struct stats;
+
+template <typename T> class LinkedList;
+template <typename T> stats buble_sort(LinkedList<T>& list);
+
 template <typename T>
 class LinkedList {
 private:
@@ -14,6 +19,8 @@ private:
     Node* head;
     Node* tail;
     std::size_t _size;
+
+    template <typename U> friend stats buble_sort(LinkedList<U>& list);
 
 public:
     LinkedList() : head(nullptr), tail(nullptr), _size(0) {}

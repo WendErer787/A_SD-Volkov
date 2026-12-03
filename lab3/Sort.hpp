@@ -16,16 +16,19 @@ stats buble_sort(LinkedList<T>& list) {
 
     bool swapped = true;
     while (swapped) {
+
+        auto current = list.head;
         swapped = false;
-        for (std::size_t i = 0; i < list.size() - 1; ++i) {
+        while (current != nullptr && current->next != nullptr) {
             s.comparison_count++;
-            if (list[i] > list[i + 1]) {
-                T temp = list[i];
-                list[i] = list[i + 1];
-                list[i + 1] = temp;
+            if (current->value > current->next->value) {
+                T temp = current->value;
+                current->value = current->next->value;
+                current->next->value = temp;
                 s.copy_count += 3;
                 swapped = true;
             }
+            current = current->next;
         }
     }
     return s;
@@ -35,10 +38,11 @@ stats buble_sort(LinkedList<T>& list) {
 template <typename T>
 stats comb_sort(std::vector<T>& arr) {
     stats s;
+    if (arr.size() < 2) return s;
+    
     std::size_t n = arr.size();
     std::size_t gap = n;
     bool swapped = true;
-    if (arr.size() < 2) return s;
 
     while (gap > 1 || swapped) {
         gap  =  static_cast<std::size_t>(static_cast<double>(gap) / 1.3);

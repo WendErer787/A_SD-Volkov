@@ -45,7 +45,7 @@ int main() {
 
         std::cout << "CombSort, " << n << ",Random, " << comb_comp / 100.0 << ", " << comb_copy / 100.0 << "\n";
         std::cout << "HeapSort, " << n << ",Random, " << heap_comp / 100.0 << ", " << heap_copy / 100.0 << "\n";
-        std::cout << "BubleSort, " << n << ",Random, " << buble_comp / 100.0 << ", " << buble_copy / 100.0 << "\n";
+        std::cout << "BubbleSort, " << n << ",Random, " << buble_comp / 100.0 << ", " << buble_copy / 100.0 << "\n";
     
 
 
@@ -72,9 +72,10 @@ int main() {
 
         std::vector<int> rev_vec(n);
         LinkedList<int> rev_list;
-        for (std::size_t i = n; i > 0; --i) {
-            rev_vec[i - 1] = static_cast<int>(i);
-            rev_list.push_tail(static_cast<int>(i));
+        for (std::size_t i = 0; i < n; ++i) {
+            int val = static_cast<int>(n - i);
+            rev_vec[i] = val;
+            rev_list.push_tail(val);
         }
 
         std::vector<int> rev_vec_comb = rev_vec;
