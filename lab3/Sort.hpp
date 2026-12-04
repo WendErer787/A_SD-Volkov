@@ -42,7 +42,7 @@ stats comb_sort(std::vector<T>& arr) {
     std::size_t gap = n;
     bool swapped = true;
 
-    while (swapped) {
+    while (gap > 1 || swapped) {
         gap  =  static_cast<std::size_t>(static_cast<double>(gap) / 1.3);
         if (gap == 0) gap = 1;
 
