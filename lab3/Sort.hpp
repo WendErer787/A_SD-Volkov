@@ -98,11 +98,11 @@ stats heap_sort(std::vector<T>& arr) {
     stats s;
     std::size_t n = arr.size();
 
-    for (long long i = static_cast<long>(n) / 2 - 1; i >= 0; --i) {
+    for (long i = static_cast<long>(n) / 2 - 1; i >= 0; --i) {
         sift_down(arr, static_cast<std::size_t>(i), n - 1, s);
     }
 
-    for (long long i = static_cast<long>(n) - 1; i > 0; --i) {
+    for (long i = static_cast<long>(n) - 1; i > 0; --i) {
         T temp = arr[0];
         arr[0] = arr[static_cast<std::size_t>(i)];
         arr[static_cast<std::size_t>(i)] = temp;
