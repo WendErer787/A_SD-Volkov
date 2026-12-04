@@ -12,7 +12,6 @@ struct stats {
 template <typename T>
 stats buble_sort(LinkedList<T>& list) {
     stats s;
-    if (list.size() < 2) return s;
 
     bool swapped = true;
     while (swapped) {
@@ -38,7 +37,6 @@ stats buble_sort(LinkedList<T>& list) {
 template <typename T>
 stats comb_sort(std::vector<T>& arr) {
     stats s;
-    if (arr.size() < 2) return s;
     
     std::size_t n = arr.size();
     std::size_t gap = n;
@@ -99,7 +97,6 @@ template <typename T>
 stats heap_sort(std::vector<T>& arr) {
     stats s;
     std::size_t n = arr.size();
-    if (n < 2) return s;
 
     for (long long i = static_cast<long long>(n) / 2 - 1; i >= 0; --i) {
         sift_down(arr, static_cast<std::size_t>(i), n - 1, s);
